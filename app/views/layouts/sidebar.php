@@ -21,14 +21,16 @@
             <i class="bi bi-basket2-fill"></i>
             <span>Productos</span>
         </a>
-
-        <a class="nav-link" href="#">
+        <a class="nav-link <?= (($_GET['url'] ?? '') === 'ingreso' || ($_GET['url'] ?? '') === 'ingreso/index' || ($_GET['url'] ?? '') === 'ingreso/nuevo') ? 'active' : '' ?>" href="index.php?url=ingreso/index">
+            <i class="bi bi-file-earmark-plus-fill"></i>
+            <span>Ingresos</span>
+        </a>
+        <a class="nav-link <?= (($_GET['url'] ?? '') === 'tipoproducto' || ($_GET['url'] ?? '') === 'tipoproducto/index') ? 'active' : '' ?>" href="index.php?url=tipoproducto/index">
             <i class="bi bi-tags-fill"></i>
             <span>Tipos producto</span>
         </a>
-
-        <a class="nav-link" href="#">
-            <i class="bi bi-box2-fill"></i>
+        <a class="nav-link <?= (($_GET['url'] ?? '') === 'presentacionproducto' || ($_GET['url'] ?? '') === 'presentacionproducto/index') ? 'active' : '' ?>" href="index.php?url=presentacionproducto/index">
+            <i class="bi bi-box-fill"></i>
             <span>Presentaciones</span>
         </a>
 
@@ -38,14 +40,14 @@
         </a>
 
         <a class="nav-link <?= (($_GET['url'] ?? '') === 'reporte') ? 'active' : '' ?>" href="index.php?url=reporte">
-    <i class="bi bi-bar-chart-fill"></i>
-    <span>Reportes</span>
-</a>
+            <i class="bi bi-bar-chart-fill"></i>
+            <span>Reportes</span>
+        </a>
 
         <a class="nav-link <?= (($_GET['url'] ?? '') === 'existencia') ? 'active' : '' ?>" href="index.php?url=existencia">
-    <i class="bi bi-boxes"></i>
-    <span>Existencias</span>
-</a>
+            <i class="bi bi-boxes"></i>
+            <span>Existencias</span>
+        </a>
 
 
     </nav>

@@ -101,4 +101,84 @@ class Producto extends Model
         $stmt->closeCursor();
         return $ok;
     }
+
+
+    public function buscarAjax(string $busqueda): array
+{
+    $stmt = $this->db->prepare("CALL sp_producto_buscar_ajax(:busqueda)");
+    $stmt->execute([
+        ':busqueda' => $busqueda
+    ]);
+
+    $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $stmt->closeCursor();
+
+    return $data;
+}
+
+public function createAndReturnId(array $data): int
+{
+    $stmt = $this->db->prepare("
+        INSERT INTO producto
+        (
+            NombreProducto,
+            DescripcionProducto,
+            CodigoBarrasProducto,
+            EstadoProducto,
+            IdTipoProducto,
+            IdPresentacionProducto,
+            FactorConversionProducto,
+            IdUnidadControl
+        )
+        VALUES
+        (
+            :NombreProducto,
+            :DescripcionProducto,
+            :CodigoBarrasProducto,
+            1,
+            :IdTipoProducto,
+            :IdPresentacionProducto,
+            :FactorConversionProducto,
+            :IdUnidadControl
+        )
+    ");
+
+    $stmt->execute([
+        ':NombreProducto' => $data['NombreProducto'],
+        ':DescripcionProducto' => $data['DescripcionProducto'],
+        ':CodigoBarrasProducto' => $data['CodigoBarrasProducto'],
+        ':IdTipoProducto' => $data['IdTipoProducto'],
+        ':IdPresentacionProducto' => $data['IdPresentacionProducto'],
+        ':FactorConversionProducto' => $data['FactorConversionProducto'],
+        ':IdUnidadControl' => $data['IdUnidadControl'],
+    ]);
+
+    return (int)$this->db->lastInsertId();
+}
+
+public function getById(int $id): ?array
+{
+    $stmt = $this->db->prepare("
+        SELECT
+            p.IdProducto,
+            p.NombreProducto,
+            p.CodigoBarrasProducto,
+            p.DescripcionProducto,
+            p.IdTipoProducto,
+            p.IdPresentacionProducto,
+            p.FactorConversionProducto,
+            p.IdUnidadControl,
+            pr.NombrePresentacionProducto
+        FROM producto p
+        LEFT JOIN presentacionproducto pr
+            ON pr.IdPresentacionProducto = p.IdPresentacionProducto
+        WHERE p.IdProducto = :id
+        LIMIT 1
+    ");
+
+    $stmt->execute([':id' => $id]);
+    $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $data ?: null;
+}
 }

@@ -25,12 +25,20 @@
     <?php if (isset($_GET['ok'])): ?>
         <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
             <?php
-                switch ($_GET['ok']) {
-                    case '1': echo 'Existencia registrada correctamente.'; break;
-                    case '2': echo 'Existencia actualizada correctamente.'; break;
-                    case '3': echo 'Estado de la existencia actualizado correctamente.'; break;
-                    default: echo 'Operación realizada correctamente.'; break;
-                }
+            switch ($_GET['ok']) {
+                case '1':
+                    echo 'Existencia registrada correctamente.';
+                    break;
+                case '2':
+                    echo 'Existencia actualizada correctamente.';
+                    break;
+                case '3':
+                    echo 'Estado de la existencia actualizado correctamente.';
+                    break;
+                default:
+                    echo 'Operación realizada correctamente.';
+                    break;
+            }
             ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -62,8 +70,8 @@
         </div>
     </div>
     <div class="card card-custom shadow-soft mb-4">
-    
-</div>
+
+    </div>
 
     <div class="module-header">
         <div>
@@ -71,11 +79,9 @@
             <p>Administra el stock disponible por producto y bodega</p>
         </div>
 
-        <button class="btn btn-primary-custom text-white"
-                data-bs-toggle="modal"
-                data-bs-target="#modalNuevaExistencia">
-            <i class="bi bi-plus-circle me-2"></i>Nueva existencia
-        </button>
+        <a href="index.php?url=ingreso/nuevo" class="btn btn-primary-custom text-white">
+            <i class="bi bi-plus-circle me-2"></i>Nuevo ingreso
+        </a>
     </div>
 
     <div class="card card-custom shadow-soft mb-4">
@@ -86,10 +92,10 @@
                 <div class="col-md-5">
                     <label class="form-label">Buscar</label>
                     <input type="text"
-                           name="busqueda"
-                           class="form-control"
-                           placeholder="Producto o bodega"
-                           value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
+                        name="busqueda"
+                        class="form-control"
+                        placeholder="Producto o bodega"
+                        value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
                 </div>
 
                 <div class="col-md-3">
@@ -128,7 +134,7 @@
             </form>
         </div>
     </div>
- 
+
     <div class="card card-custom shadow-soft">
         <div class="card-body">
             <div class="table-responsive table-wrap">
@@ -179,8 +185,7 @@
                                                 data-cantidad="<?= htmlspecialchars($existencia['CantidadExistenciaProductos']) ?>"
                                                 data-bodega="<?= htmlspecialchars($existencia['IdBodega']) ?>"
                                                 data-producto="<?= htmlspecialchars($existencia['IdProducto']) ?>"
-                                                title="Editar existencia"
-                                            >
+                                                title="Editar existencia">
                                                 <i class="bi bi-pencil-square"></i>
                                             </button>
 
@@ -192,8 +197,7 @@
                                                 data-id="<?= htmlspecialchars($existencia['IdExistenciaProductos']) ?>"
                                                 data-producto="<?= htmlspecialchars($existencia['NombreProducto']) ?>"
                                                 data-bodega="<?= htmlspecialchars($existencia['Ubicacion']) ?>"
-                                                title="Cambiar estado"
-                                            >
+                                                title="Cambiar estado">
                                                 <i class="bi <?= ((int)$existencia['EstadoExistenciaProducto'] === 1) ? 'bi-x-circle' : 'bi-check-circle' ?>"></i>
                                             </button>
                                         </div>

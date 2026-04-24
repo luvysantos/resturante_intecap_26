@@ -306,3 +306,230 @@ a {
         display: initial;
     }
 }
+
+
+/* ===== TIPO PRODUCTO ===== */
+
+.tp-header-card,
+.tp-filter-card,
+.tp-table-card,
+.tp-stat-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid #eef2f7;
+}
+
+.tp-header-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--intecap-blue), var(--intecap-blue-light));
+    color: #fff;
+    font-size: 1.8rem;
+    box-shadow: 0 10px 24px rgba(11, 92, 137, 0.25);
+}
+
+.tp-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--intecap-text);
+}
+
+.tp-subtitle {
+    color: var(--intecap-muted);
+    font-size: 1.05rem;
+}
+
+.tp-btn-primary {
+    background: linear-gradient(135deg, var(--intecap-blue), var(--intecap-blue-light));
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 0.85rem 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(11, 92, 137, 0.18);
+}
+
+.tp-btn-primary:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.tp-stat-card {
+    height: 100%;
+}
+
+.tp-stat-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    margin-bottom: 1rem;
+}
+
+.tp-stat-label {
+    color: var(--intecap-muted);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.tp-stat-value {
+    color: #0f172a;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.tp-input {
+    border-radius: 16px;
+    min-height: 52px;
+    border: 1px solid #dbe4ee;
+    box-shadow: none;
+}
+
+.tp-input:focus {
+    border-color: var(--intecap-blue-light);
+    box-shadow: 0 0 0 0.2rem rgba(11, 92, 137, 0.12);
+}
+
+.tp-table thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 800;
+    border-bottom: 1px solid #e2e8f0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.tp-table tbody td {
+    vertical-align: middle;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.tp-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+/* ===== PRESENTACION PRODUCTO ===== */
+
+.pp-header-card,
+.pp-filter-card,
+.pp-table-card,
+.pp-stat-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid #eef2f7;
+}
+
+.pp-header-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--intecap-blue), var(--intecap-blue-light));
+    color: #fff;
+    font-size: 1.8rem;
+    box-shadow: 0 10px 24px rgba(11, 92, 137, 0.25);
+}
+
+.pp-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--intecap-text);
+}
+
+.pp-subtitle {
+    color: var(--intecap-muted);
+    font-size: 1.05rem;
+}
+
+.pp-btn-primary {
+    background: linear-gradient(135deg, var(--intecap-blue), var(--intecap-blue-light));
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 0.85rem 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(11, 92, 137, 0.18);
+}
+
+.pp-btn-primary:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.pp-stat-card {
+    height: 100%;
+}
+
+.pp-stat-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    margin-bottom: 1rem;
+}
+
+.pp-stat-label {
+    color: var(--intecap-muted);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.pp-stat-value {
+    color: #0f172a;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pp-input {
+    border-radius: 16px;
+    min-height: 52px;
+    border: 1px solid #dbe4ee;
+    box-shadow: none;
+}
+
+.pp-input:focus {
+    border-color: var(--intecap-blue-light);
+    box-shadow: 0 0 0 0.2rem rgba(11, 92, 137, 0.12);
+}
+
+.pp-table thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 800;
+    border-bottom: 1px solid #e2e8f0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.pp-table tbody td {
+    vertical-align: middle;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.pp-table tbody tr:hover {
+    background-color: #f8fbff;
+}
