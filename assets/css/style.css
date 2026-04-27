@@ -41,7 +41,7 @@ a {
 /* SIDEBAR */
 .sidebar {
     width: 270px;
-    min-height: 100vh;
+    height: 100vh;
     background: linear-gradient(180deg, #003b5c 0%, #0b4f79 100%);
     color: #fff;
     padding: 24px 18px;
@@ -51,7 +51,10 @@ a {
     box-shadow: var(--shadow-sidebar);
     z-index: 1000;
     transition: width 0.25s ease, padding 0.25s ease;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .brand-wrap {
@@ -97,6 +100,8 @@ a {
 
 .sidebar-nav {
     gap: 8px;
+    flex: 1;
+    padding-bottom: 18px;
 }
 
 .sidebar-nav .nav-link {
@@ -131,10 +136,8 @@ a {
 }
 
 .sidebar-footer {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    right: 18px;
+    position: relative;
+    margin-top: auto;
     padding: 16px;
     background: rgba(255,255,255,0.08);
     border-radius: 14px;
