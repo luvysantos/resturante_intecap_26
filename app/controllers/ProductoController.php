@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../models/Producto.php';
 
+
 class ProductoController
 {
     private Producto $model;
@@ -12,17 +13,18 @@ class ProductoController
     }
 
     public function index()
-    {
-        $search = $_GET['busqueda'] ?? '';
-        $estado = $_GET['estado'] ?? '';
-        $tipo = $_GET['tipo'] ?? '';
+{
+    $search = $_GET['busqueda'] ?? '';
+    $estado = $_GET['estado'] ?? '';
+    $tipo = $_GET['tipo'] ?? '';
 
-        $productos = $this->model->getAll($search, $estado, $tipo);
-        $tipos = $this->model->getTiposProducto();
-        $presentaciones = $this->model->getPresentaciones();
+    $productos = $this->model->getAll($search, $estado, $tipo);
+    $tipos = $this->model->getTiposProducto();
+    $presentaciones = $this->model->getPresentaciones();
+    $unidades = $this->model->getUnidadesMedida();
 
-        require_once __DIR__ . '/../views/productos/index.php';
-    }
+    require_once __DIR__ . '/../views/productos/index.php';
+}
 
     public function guardar()
     {
@@ -126,7 +128,6 @@ class ProductoController
                 'producto' => $producto
             ]);
             exit;
-
         } catch (Throwable $e) {
             echo json_encode([
                 'ok' => false,

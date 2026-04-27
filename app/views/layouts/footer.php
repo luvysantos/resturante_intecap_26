@@ -6,9 +6,6 @@
     <script src="../assets/js/bodegas.js"></script>
     <script src="../assets/js/existencias.js"></script>
     <script src="../assets/js/reportes.js"></script>
-    <script src="../assets/js/menu.js"></script>
-    <script src="../assets/js/menu.js"></script>
-    <script src="../assets/js/receta.js"></script>
-  
+    <script src="assets/js/traslados.js"></script>
 </body>
 </html>

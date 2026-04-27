@@ -41,7 +41,7 @@ a {
 /* SIDEBAR */
 .sidebar {
     width: 270px;
-    height: 100vh;
+    min-height: 100vh;
     background: linear-gradient(180deg, #003b5c 0%, #0b4f79 100%);
     color: #fff;
     padding: 24px 18px;
@@ -51,10 +51,8 @@ a {
     box-shadow: var(--shadow-sidebar);
     z-index: 1000;
     transition: width 0.25s ease, padding 0.25s ease;
-    overflow-y: auto;
+     overflow-y: auto;
     overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
 .brand-wrap {
@@ -100,8 +98,7 @@ a {
 
 .sidebar-nav {
     gap: 8px;
-    flex: 1;
-    padding-bottom: 18px;
+    padding-bottom: 170px;
 }
 
 .sidebar-nav .nav-link {
@@ -136,14 +133,18 @@ a {
 }
 
 .sidebar-footer {
-    position: relative;
-    margin-top: auto;
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
     padding: 16px;
     background: rgba(255,255,255,0.08);
     border-radius: 14px;
     font-size: 15px;
     color: rgba(255,255,255,0.9);
     line-height: 1.5;
+     position: static;
+    margin-top: 18px;
 }
 
 /* SIDEBAR COLAPSADA */
@@ -535,4 +536,87 @@ a {
 
 .pp-table tbody tr:hover {
     background-color: #f8fbff;
+}
+
+/* ===== INGRESO NUEVO ===== */
+
+.ingreso-detalle-card-body {
+    min-height: 380px;
+    overflow: visible;
+}
+
+.ingreso-table-wrap {
+    overflow: visible !important;
+}
+
+#tablaDetalleIngreso {
+    min-width: 1050px;
+}
+
+#tablaDetalleIngreso td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    vertical-align: middle;
+}
+
+.producto-busqueda-wrap {
+    min-width: 520px;
+    position: relative;
+    z-index: 10;
+}
+
+.producto-busqueda-input {
+    height: 48px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+
+.btn-producto-inline {
+    white-space: nowrap;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 10px;
+}
+
+#tablaDetalleIngreso input[type="number"],
+#tablaDetalleIngreso input[type="date"],
+#tablaDetalleIngreso select.form-select,
+#tablaDetalleIngreso input.form-control {
+    height: 44px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.producto-resultados-lista {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #fff;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    margin-top: 4px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.autocomplete-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.autocomplete-item:hover {
+    background: #f8fbff;
+}
+
+.autocomplete-item-empty {
+    padding: 10px 12px;
+    color: #64748b;
+}
+
+.autocomplete-item small {
+    color: #64748b;
 }

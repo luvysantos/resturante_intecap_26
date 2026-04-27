@@ -1,74 +1,75 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../layouts/sidebar.php'; ?>
 
+
 <div class="main-content">
-  <div class="topbar d-flex justify-content-between align-items-center flex-wrap gap-3">
-    <div class="d-flex align-items-center gap-3">
-        <button type="button" class="sidebar-toggle-btn" id="sidebarToggle">
-            <i class="bi bi-list"></i>
-        </button>
+    <div class="topbar d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
 
-        <div>
-            <h4 class="mb-1 fw-bold">Gestión de Productos</h4>
-            <small class="text-muted">Catálogo principal de productos del restaurante escuela</small>
+            <div>
+                <h4 class="mb-1 fw-bold">Gestión de Productos</h4>
+                <small class="text-muted">Catálogo principal de productos del restaurante escuela</small>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>Usuario administrador</span>
+            </div>
         </div>
     </div>
-
-    <div class="d-flex align-items-center gap-2">
-        <div class="user-chip">
-            <i class="bi bi-person-circle"></i>
-            <span>Usuario administrador</span>
-        </div>
-    </div>
-</div>
 
     <?php if (isset($_GET['ok'])): ?>
         <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
             <?php
-                switch ($_GET['ok']) {
-                    case '1':
-                        echo 'Producto registrado correctamente.';
-                        break;
-                    case '2':
-                        echo 'Producto actualizado correctamente.';
-                        break;
-                    case '3':
-                        echo 'Estado del producto actualizado correctamente.';
-                        break;
-                    default:
-                        echo 'Operación realizada correctamente.';
-                        break;
-                }
+            switch ($_GET['ok']) {
+                case '1':
+                    echo 'Producto registrado correctamente.';
+                    break;
+                case '2':
+                    echo 'Producto actualizado correctamente.';
+                    break;
+                case '3':
+                    echo 'Estado del producto actualizado correctamente.';
+                    break;
+                default:
+                    echo 'Operación realizada correctamente.';
+                    break;
+            }
             ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     <?php endif; ?>
 
     <div class="kpi-row">
-    <div class="kpi-card">
-        <div class="icon blue"><i class="bi bi-box-seam"></i></div>
-        <h6>Total productos</h6>
-        <h3><?= count($productos) ?></h3>
-    </div>
+        <div class="kpi-card">
+            <div class="icon blue"><i class="bi bi-box-seam"></i></div>
+            <h6>Total productos</h6>
+            <h3><?= count($productos) ?></h3>
+        </div>
 
-    <div class="kpi-card">
-        <div class="icon green"><i class="bi bi-check-circle"></i></div>
-        <h6>Activos</h6>
-        <h3><?= count(array_filter($productos, fn($p) => (int)$p['EstadoProducto'] === 1)) ?></h3>
-    </div>
+        <div class="kpi-card">
+            <div class="icon green"><i class="bi bi-check-circle"></i></div>
+            <h6>Activos</h6>
+            <h3><?= count(array_filter($productos, fn($p) => (int)$p['EstadoProducto'] === 1)) ?></h3>
+        </div>
 
-    <div class="kpi-card">
-        <div class="icon red"><i class="bi bi-x-circle"></i></div>
-        <h6>Inactivos</h6>
-        <h3><?= count(array_filter($productos, fn($p) => (int)$p['EstadoProducto'] === 0)) ?></h3>
-    </div>
+        <div class="kpi-card">
+            <div class="icon red"><i class="bi bi-x-circle"></i></div>
+            <h6>Inactivos</h6>
+            <h3><?= count(array_filter($productos, fn($p) => (int)$p['EstadoProducto'] === 0)) ?></h3>
+        </div>
 
-    <div class="kpi-card">
-        <div class="icon orange"><i class="bi bi-tags"></i></div>
-        <h6>Tipos disponibles</h6>
-        <h3><?= count($tipos) ?></h3>
+        <div class="kpi-card">
+            <div class="icon orange"><i class="bi bi-tags"></i></div>
+            <h6>Tipos disponibles</h6>
+            <h3><?= count($tipos) ?></h3>
+        </div>
     </div>
-</div>
 
     <div class="module-header mt-4">
         <div>
@@ -76,8 +77,8 @@
             <p class="text-muted mb-0">Administra los productos con una interfaz moderna y ordenada</p>
         </div>
         <button class="btn btn-primary-custom text-white px-4 py-2 shadow-soft"
-                data-bs-toggle="modal"
-                data-bs-target="#modalNuevoProducto">
+            data-bs-toggle="modal"
+            data-bs-target="#modalNuevoProducto">
             <i class="bi bi-plus-circle me-2"></i>Nuevo producto
         </button>
     </div>
@@ -90,10 +91,10 @@
                 <div class="col-md-5">
                     <label class="form-label">Buscar</label>
                     <input type="text"
-                           name="busqueda"
-                           class="form-control"
-                           placeholder="Nombre, descripción o código de barras"
-                           value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
+                        name="busqueda"
+                        class="form-control"
+                        placeholder="Nombre, descripción o código de barras"
+                        value="<?= htmlspecialchars($_GET['busqueda'] ?? '') ?>">
                 </div>
 
                 <div class="col-md-3">
@@ -140,15 +141,15 @@
                             <?php foreach ($productos as $producto): ?>
                                 <tr>
                                     <td><?= htmlspecialchars($producto['IdProducto']) ?></td>
-                                   <td>
-    <div class="product-name"><?= htmlspecialchars($producto['NombreProducto']) ?></div>
-</td>
-<td>
-    <div class="product-desc"><?= htmlspecialchars($producto['DescripcionProducto']) ?></div>
-</td>
-<td>
-    <span class="code-chip"><?= htmlspecialchars($producto['CodigoBarrasProducto']) ?></span>
-</td>
+                                    <td>
+                                        <div class="product-name"><?= htmlspecialchars($producto['NombreProducto']) ?></div>
+                                    </td>
+                                    <td>
+                                        <div class="product-desc"><?= htmlspecialchars($producto['DescripcionProducto']) ?></div>
+                                    </td>
+                                    <td>
+                                        <span class="code-chip"><?= htmlspecialchars($producto['CodigoBarrasProducto']) ?></span>
+                                    </td>
                                     <td><?= htmlspecialchars($producto['NombreTipoProducto'] ?? '') ?></td>
                                     <td><?= htmlspecialchars($producto['NombrePresentacionProducto'] ?? '') ?></td>
                                     <td><?= htmlspecialchars($producto['FactorConversionProducto']) ?></td>
@@ -161,50 +162,48 @@
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-center">
-    <div class="action-group">
-        <button
-            type="button"
-            class="btn-action btn-edit-custom btn-editar-producto"
-            data-bs-toggle="modal"
-            data-bs-target="#modalEditarProducto"
-            data-id="<?= htmlspecialchars($producto['IdProducto']) ?>"
-            data-nombre="<?= htmlspecialchars($producto['NombreProducto']) ?>"
-            data-descripcion="<?= htmlspecialchars($producto['DescripcionProducto']) ?>"
-            data-codigo="<?= htmlspecialchars($producto['CodigoBarrasProducto']) ?>"
-            data-tipo="<?= htmlspecialchars($producto['IdTipoProducto']) ?>"
-            data-presentacion="<?= htmlspecialchars($producto['IdPresentacionProducto']) ?>"
-            data-factor="<?= htmlspecialchars($producto['FactorConversionProducto']) ?>"
-            data-unidad="<?= htmlspecialchars($producto['IdUnidadControl']) ?>"
-            title="Editar producto"
-        >
-            <i class="bi bi-pencil-square"></i>
-        </button>
+                                        <div class="action-group">
+                                            <button
+                                                type="button"
+                                                class="btn-action btn-edit-custom btn-editar-producto"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalEditarProducto"
+                                                data-id="<?= htmlspecialchars($producto['IdProducto']) ?>"
+                                                data-nombre="<?= htmlspecialchars($producto['NombreProducto']) ?>"
+                                                data-descripcion="<?= htmlspecialchars($producto['DescripcionProducto']) ?>"
+                                                data-codigo="<?= htmlspecialchars($producto['CodigoBarrasProducto']) ?>"
+                                                data-tipo="<?= htmlspecialchars($producto['IdTipoProducto']) ?>"
+                                                data-presentacion="<?= htmlspecialchars($producto['IdPresentacionProducto']) ?>"
+                                                data-factor="<?= htmlspecialchars($producto['FactorConversionProducto']) ?>"
+                                                data-unidad="<?= htmlspecialchars($producto['IdUnidadControl']) ?>"
+                                                title="Editar producto">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
 
-        <button
-            type="button"
-            class="btn-action <?= ((int)$producto['EstadoProducto'] === 1) ? 'btn-disable-custom' : 'btn-enable-custom' ?> btn-cambiar-estado"
-            data-bs-toggle="modal"
-            data-bs-target="#modalEstadoProducto"
-            data-id="<?= htmlspecialchars($producto['IdProducto']) ?>"
-            data-nombre="<?= htmlspecialchars($producto['NombreProducto']) ?>"
-            data-estado="<?= ((int)$producto['EstadoProducto'] === 1) ? 0 : 1 ?>"
-            data-label="<?= ((int)$producto['EstadoProducto'] === 1) ? 'desactivar' : 'activar' ?>"
-            title="<?= ((int)$producto['EstadoProducto'] === 1) ? 'Desactivar producto' : 'Activar producto' ?>"
-        >
-            <i class="bi <?= ((int)$producto['EstadoProducto'] === 1) ? 'bi-x-circle' : 'bi-check-circle' ?>"></i>
-        </button>
-    </div>
-</td>
+                                            <button
+                                                type="button"
+                                                class="btn-action <?= ((int)$producto['EstadoProducto'] === 1) ? 'btn-disable-custom' : 'btn-enable-custom' ?> btn-cambiar-estado"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalEstadoProducto"
+                                                data-id="<?= htmlspecialchars($producto['IdProducto']) ?>"
+                                                data-nombre="<?= htmlspecialchars($producto['NombreProducto']) ?>"
+                                                data-estado="<?= ((int)$producto['EstadoProducto'] === 1) ? 0 : 1 ?>"
+                                                data-label="<?= ((int)$producto['EstadoProducto'] === 1) ? 'desactivar' : 'activar' ?>"
+                                                title="<?= ((int)$producto['EstadoProducto'] === 1) ? 'Desactivar producto' : 'Activar producto' ?>">
+                                                <i class="bi <?= ((int)$producto['EstadoProducto'] === 1) ? 'bi-x-circle' : 'bi-check-circle' ?>"></i>
+                                            </button>
+                                        </div>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
                                 <td colspan="10">
-    <div class="empty-state">
-        <i class="bi bi-inbox"></i>
-        <div>No se encontraron productos registrados.</div>
-    </div>
-</td>
+                                    <div class="empty-state">
+                                        <i class="bi bi-inbox"></i>
+                                        <div>No se encontraron productos registrados.</div>
+                                    </div>
+                                </td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
@@ -274,7 +273,18 @@
 
                         <div class="col-md-6">
                             <label class="form-label">Unidad de control</label>
-                            <input type="number" name="IdUnidadControl" class="form-control">
+                            <select name="IdUnidadControl" id="IdUnidadControl" class="form-select" required>
+                                <option value="">Seleccione</option>
+                                <?php foreach ($unidades as $u): ?>
+                                    <option
+                                        value="<?= $u['IdUnidadMedida'] ?>"
+                                        data-tipo="<?= htmlspecialchars($u['TipoUnidaMedida']) ?>"
+                                        data-abreviatura="<?= htmlspecialchars($u['AbreviaturaUnidadMedida']) ?>">
+                                        <?= htmlspecialchars($u['NombreUnidadMedida']) ?>
+                                        (<?= htmlspecialchars($u['AbreviaturaUnidadMedida']) ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -352,7 +362,14 @@
 
                         <div class="col-md-6">
                             <label class="form-label">Unidad de control</label>
-                            <input type="number" name="IdUnidadControl" id="edit_IdUnidadControl" class="form-control">
+                            <select name="IdUnidadControl" id="edit_IdUnidadControl" class="form-select" required>
+                                <option value="">Seleccione</option>
+                                <?php foreach ($unidades as $u): ?>
+                                    <option value="<?= $u['IdUnidadMedida'] ?>">
+                                        <?= $u['NombreUnidadMedida'] ?> (<?= $u['AbreviaturaUnidadMedida'] ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -400,5 +417,5 @@
         </div>
     </div>
 </div>
-
+<script src="../assets/js/productos.js?v=<?= time() ?>"></script>
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

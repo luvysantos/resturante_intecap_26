@@ -48,17 +48,14 @@
             <i class="bi bi-boxes"></i>
             <span>Existencias</span>
         </a>
-        <div class="sidebar-section-title">Producción</div>
+        <a class="nav-link <?= (($_GET['url'] ?? '') === 'traslados') ? 'active' : '' ?>"
+            href="index.php?url=traslados">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Traslados</span>
+        </a>
+      
 
-<a class="nav-link <?= (($_GET['url'] ?? '') === 'receta') ? 'active' : '' ?>" href="index.php?url=receta">
-    <i class="bi bi-journal-text"></i>
-    <span>Recetas</span>
-</a>
 
-<a class="nav-link <?= (($_GET['url'] ?? '') === 'menu') ? 'active' : '' ?>" href="index.php?url=menu">
-    <i class="bi bi-card-checklist"></i>
-    <span>Menús</span>
-</a>
     </nav>
 
     <div class="sidebar-footer">

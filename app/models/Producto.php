@@ -181,4 +181,23 @@ public function getById(int $id): ?array
 
     return $data ?: null;
 }
+
+public function getUnidadesMedida(): array
+{
+    $stmt = $this->db->query("
+        SELECT 
+            IdUnidadMedida,
+            NombreUnidadMedida,
+            AbreviaturaUnidadMedida,
+            TipoUnidaMedida
+        FROM unidadmedida
+        WHERE EstadoUnidadMedidad = 1
+        ORDER BY NombreUnidadMedida
+    ");
+
+    $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $stmt->closeCursor();
+
+    return $data;
+}
 }
